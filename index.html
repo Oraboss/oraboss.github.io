@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Abiodun Bello — Technology strategist and cybersecurity researcher with 18+ years of leadership in enterprise IT infrastructure, cloud architecture, and information security across telecommunications, financial services, and healthcare." />
+  <meta name="author" content="Abiodun Bello" />
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abiodun Bello | Technology Leader &amp; Cybersecurity Researcher" />
+  <meta property="og:description" content="Technology strategist and cybersecurity researcher with 18+ years of progressive leadership in enterprise IT, cloud architecture, and information security." />
+  <meta property="og:image" content="profile.jpg" /><!-- Update to absolute URL on deployment -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Abiodun Bello | Technology Leader &amp; Cybersecurity Researcher" />
+  <meta name="twitter:description" content="Technology strategist and cybersecurity researcher with 18+ years of progressive leadership in enterprise IT, cloud architecture, and information security." />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <title>Abiodun Bello | Technology Leader &amp; Cybersecurity Researcher</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
@@ -22,8 +34,12 @@
         <li><a href="#projects">Research</a></li>
         <li><a href="#portfolio">Publications</a></li>
         <li><a href="#resume">Experience</a></li>
+        <li><a href="#leadership">Leadership</a></li>
         <li><a href="#contact" class="btn-nav">Contact</a></li>
       </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
@@ -47,10 +63,14 @@
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">View My Research</a>
         <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <a href="WBello_Resume.pdf" download class="btn btn-outline">
+          <i class="fas fa-download"></i> Download CV
+        </a>
       </div>
       <div class="hero-socials">
         <a href="mailto:wbello@oakland.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        <a href="https://www.linkedin.com/in/wasiuabiodunbello/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.linkedin.com/in/wasiuabiodunbello/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/wasiuabiodunbello" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
         <a href="mailto:yomi.bello@hotmail.com" aria-label="Personal Email"><i class="fas fa-at"></i></a>
       </div>
     </div>
@@ -124,9 +144,14 @@
             <li><i class="fas fa-graduation-cap"></i> <strong>Status:</strong> MSc Candidate (Expected 2027)</li>
             <li><i class="fas fa-circle status-dot"></i> <strong>Availability:</strong> Open to Senior / Academic Roles</li>
           </ul>
-          <a href="https://www.linkedin.com/in/wasiuabiodunbello/" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:1.5rem">
-            <i class="fab fa-linkedin-in"></i> Connect on LinkedIn
-          </a>
+          <div class="about-actions">
+            <a href="https://www.linkedin.com/in/wasiuabiodunbello/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fab fa-linkedin-in"></i> Connect on LinkedIn
+            </a>
+            <a href="https://github.com/wasiuabiodunbello" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -458,6 +483,24 @@
 
         <div class="project-card">
           <div class="project-image">
+            <div class="project-placeholder"><i class="fas fa-key"></i></div>
+          </div>
+          <div class="project-info">
+            <h3>Cryptographic Algorithm Analysis</h3>
+            <p>
+              Completed substitution-permutation network exercises demonstrating mastery of
+              XOR operations, bit-level transformations, and encryption round structures.
+              Verified correctness of every transformation stage through programmatic validation,
+              reinforcing foundational principles applied in real-world security protocol design.
+            </p>
+            <div class="project-stack">
+              <span>Cryptography</span><span>XOR / Bit Ops</span><span>SPN</span><span>Encryption Rounds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
             <div class="project-placeholder"><i class="fas fa-lock"></i></div>
           </div>
           <div class="project-info">
@@ -580,12 +623,22 @@
       </div>
 
       <div class="conf-box">
-        <h3><i class="fas fa-microphone-lines"></i> Target Conference Submissions</h3>
-        <div class="tools-tags" style="margin-top:1rem">
+        <h3><i class="fas fa-microphone-lines"></i> Conference Activity &amp; Professional Development</h3>
+        <p class="conf-label">Target conference submissions:</p>
+        <div class="tools-tags">
           <span class="tool-tag">AMIA Annual Symposium (Healthcare Cybersecurity)</span>
           <span class="tool-tag">KDD (Machine Learning Applications)</span>
           <span class="tool-tag">IEEE S&amp;P (Security &amp; Privacy)</span>
           <span class="tool-tag">HIMSS (Health IT)</span>
+        </div>
+        <p class="conf-label conf-label--top">Active engagement &amp; continuous development:</p>
+        <div class="tools-tags">
+          <span class="tool-tag soft">OWASP Community Methodologies</span>
+          <span class="tool-tag soft">NIST CSF Updates</span>
+          <span class="tool-tag soft">MITRE ATT&amp;CK Intelligence Sharing</span>
+          <span class="tool-tag soft">Cloud Security Architecture</span>
+          <span class="tool-tag soft">AI/ML for Cybersecurity</span>
+          <span class="tool-tag soft">Enterprise Risk Governance</span>
         </div>
       </div>
     </div>
@@ -683,12 +736,56 @@
               <li>Administered enterprise IT infrastructure (Windows Server, Active Directory, Exchange, VMware) for 3,000+ users across 50+ branches.</li>
               <li>Led core banking system migration with Temenos and Finacle teams — zero-downtime cutover for 1.2M customer accounts.</li>
               <li>Implemented IAM framework (RBAC, MFA, PAM), reducing unauthorized access incidents by 70%.</li>
-              <li>Improved IT service desk first-call resolution from 62% to 88% under ITIL framework.</li>
+              <li>Designed automated backup and disaster recovery infrastructure, achieving 99.99% data integrity across geographically distributed data centers.</li>
+              <li>Managed IT service desk operations (ITIL framework), improving first-call resolution from 62% to 88% and reducing mean ticket resolution time by 35%.</li>
             </ul>
             <div class="timeline-tags">
               <span>Windows Server</span><span>VMware</span><span>Active Directory</span><span>ITIL</span><span>IAM</span>
             </div>
           </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEADERSHIP & SERVICE ===== -->
+  <section id="leadership" class="section bg-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Impact &amp; Community</span>
+        <h2>Leadership &amp; Service</h2>
+      </div>
+      <div class="leadership-grid">
+
+        <div class="leadership-card">
+          <div class="leadership-icon"><i class="fas fa-microscope"></i></div>
+          <h3>Graduate Research Assistant</h3>
+          <p>Oakland University eLearning &amp; Instructional Support — contributing to faculty-led research in cybersecurity analytics and applied machine learning for financial and healthcare domains.</p>
+        </div>
+
+        <div class="leadership-card">
+          <div class="leadership-icon"><i class="fas fa-users"></i></div>
+          <h3>Cross-functional Team Leadership</h3>
+          <p>Directed teams of 8–15 engineers across cloud infrastructure, network security, and IT operations spanning three multinational organizations.</p>
+        </div>
+
+        <div class="leadership-card">
+          <div class="leadership-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3>Cybersecurity Awareness Advocate</h3>
+          <p>Designed and delivered enterprise security training for 500+ employees, driving measurable behavior change — phishing click-through rate reduced by 75%.</p>
+        </div>
+
+        <div class="leadership-card">
+          <div class="leadership-icon"><i class="fas fa-chalkboard-user"></i></div>
+          <h3>Technical Mentorship</h3>
+          <p>Mentored junior engineers on cloud architecture best practices, security operations, and career development across Huawei, MainOne, and banking sector roles.</p>
+        </div>
+
+        <div class="leadership-card">
+          <div class="leadership-icon"><i class="fas fa-file-lines"></i></div>
+          <h3>Academic Knowledge Dissemination</h3>
+          <p>Produced multi-format research deliverables — technical papers, executive summaries, and presentations — bridging technical depth with stakeholder accessibility.</p>
         </div>
 
       </div>
@@ -731,31 +828,39 @@
               <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
               <div>
                 <span>LinkedIn</span>
-                <a href="https://www.linkedin.com/in/wasiuabiodunbello/" target="_blank" rel="noopener">linkedin.com/in/wasiuabiodunbello</a>
+                <a href="https://www.linkedin.com/in/wasiuabiodunbello/" target="_blank" rel="noopener noreferrer">linkedin.com/in/wasiuabiodunbello</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-github"></i></div>
+              <div>
+                <span>GitHub</span>
+                <a href="https://github.com/wasiuabiodunbello" target="_blank" rel="noopener noreferrer">github.com/wasiuabiodunbello</a>
               </div>
             </div>
           </div>
           <div class="social-links">
             <a href="mailto:wbello@oakland.edu" class="social-icon" title="Academic Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://www.linkedin.com/in/wasiuabiodunbello/" class="social-icon" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.linkedin.com/in/wasiuabiodunbello/" class="social-icon" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/wasiuabiodunbello" class="social-icon" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
             <a href="mailto:yomi.bello@hotmail.com" class="social-icon" title="Personal Email"><i class="fas fa-at"></i></a>
           </div>
         </div>
         <form class="contact-form" id="contactForm">
           <div class="form-group">
-            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="text" id="name" name="name" placeholder="Your Name" required />
             <label for="name">Your Name</label>
           </div>
           <div class="form-group">
-            <input type="email" id="email" placeholder="Your Email" required />
+            <input type="email" id="email" name="email" placeholder="Your Email" required />
             <label for="email">Your Email</label>
           </div>
           <div class="form-group">
-            <input type="text" id="subject" placeholder="Subject (e.g. Research Collaboration)" />
+            <input type="text" id="subject" name="subject" placeholder="Subject (e.g. Research Collaboration)" />
             <label for="subject">Subject</label>
           </div>
           <div class="form-group">
-            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
             <label for="message">Your Message</label>
           </div>
           <button type="submit" class="btn btn-primary btn-full">
@@ -777,6 +882,7 @@
           <a href="#about">About</a>
           <a href="#projects">Research</a>
           <a href="#portfolio">Publications</a>
+          <a href="#leadership">Leadership</a>
           <a href="#contact">Contact</a>
         </div>
       </div>

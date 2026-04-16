@@ -1,4 +1,26 @@
 // ===========================
+// DARK MODE TOGGLE
+// ===========================
+const themeToggle = document.getElementById('themeToggle');
+const root        = document.documentElement;
+
+const applyTheme = theme => {
+  root.setAttribute('data-theme', theme);
+  themeToggle.querySelector('i').className =
+    theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+};
+
+const savedTheme  = localStorage.getItem('theme');
+const systemDark  = window.matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(savedTheme || (systemDark ? 'dark' : 'light'));
+
+themeToggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', next);
+  applyTheme(next);
+});
+
+// ===========================
 // NAVBAR — scroll effect
 // ===========================
 const navbar = document.getElementById('navbar');
@@ -108,7 +130,7 @@ bars.forEach(bar => barObserver.observe(bar));
 // SCROLL-IN ANIMATION
 // ===========================
 const animateEls = document.querySelectorAll(
-  '.timeline-card, .project-card, .portfolio-item, .skill-category, .about-details, .contact-item'
+  '.timeline-card, .project-card, .portfolio-item, .skill-category, .about-details, .contact-item, .leadership-card'
 );
 
 const fadeObserver = new IntersectionObserver(entries => {
@@ -129,47 +151,44 @@ animateEls.forEach(el => {
 });
 
 // ===========================
-// PORTFOLIO FILTER
-// ===========================
-const filterBtns    = document.querySelectorAll('.filter-btn');
-const portfolioItems = document.querySelectorAll('.portfolio-item');
-
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const filter = btn.dataset.filter;
-    portfolioItems.forEach(item => {
-      if (filter === 'all' || item.dataset.category === filter) {
-        item.classList.remove('hidden');
-      } else {
-        item.classList.add('hidden');
-      }
-    });
-  });
-});
-
-// ===========================
-// CONTACT FORM
+// CONTACT FORM — Formspree
+// Sign up at https://formspree.io, create a form, and replace
+// YOUR_FORM_ID below with your actual form ID (e.g. "xpwdknqr").
 // ===========================
 const form       = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const btn = form.querySelector('button[type="submit"]');
-  btn.textContent = 'Sending…';
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
   btn.disabled = true;
 
-  // Simulate send (replace with real backend / EmailJS / Formspree)
-  setTimeout(() => {
-    formStatus.textContent = 'Message sent! I will get back to you shortly.';
-    form.reset();
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
-    btn.disabled = false;
-    setTimeout(() => { formStatus.textContent = ''; }, 5000);
-  }, 1500);
+  try {
+    const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
+    });
+
+    if (res.ok) {
+      formStatus.textContent = 'Message sent! I will get back to you shortly.';
+      formStatus.style.color = '#16a34a';
+      form.reset();
+    } else {
+      const data = await res.json();
+      const msg = data?.errors?.map(err => err.message).join(', ') || 'Submission failed.';
+      formStatus.textContent = `Error: ${msg} Please email directly.`;
+      formStatus.style.color = '#dc2626';
+    }
+  } catch {
+    formStatus.textContent = 'Network error. Please email me directly.';
+    formStatus.style.color = '#dc2626';
+  }
+
+  btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+  btn.disabled = false;
+  setTimeout(() => { formStatus.textContent = ''; }, 6000);
 });
 
 // ===========================
